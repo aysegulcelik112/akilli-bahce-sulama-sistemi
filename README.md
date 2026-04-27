@@ -21,17 +21,23 @@ gösteren kapsamlı bir tarım otomasyon sistemidir.
 ---
 
 ## 🏗️ Proje Yapısı
+
+```
 veribilimiproje/
-├── hardware/          # ESP32 Arduino kodu
-├── backend/           # Python FastAPI backend
+├── hardware/
+│   └── esp32.ino
+├── backend/
 │   ├── main.py
-│   ├── models/        # Veritabanı modelleri
-│   ├── routers/       # API endpoint'leri
-│   ├── ml/            # ML modeli
-│   └── requirements.txt
-├── frontend/          # HTML + CSS + JS arayüzü
+│   ├── requirements.txt
+│   ├── models/
+│   ├── routers/
+│   └── ml/
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
 └── README.md
----
+```
 
 ## 🚀 Kurulum
 
