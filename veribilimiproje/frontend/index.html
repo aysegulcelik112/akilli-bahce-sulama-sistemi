@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Bahçe Sulama Sistemi</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Akıllı Bahçe Sulama Sistemi</h1>
+        </header>
+
+        <!-- Şehir Seçimi ve Hava Durumu Paneli -->
+        <section class="panel weather-panel">
+            <h2>📍 Hava Durumu</h2>
+            <div class="weather-controls">
+                <select id="citySelect" class="city-select">
+                    <option value="Adana">Adana</option>
+                    <option value="Ankara">Ankara</option>
+                    <option value="Antalya">Antalya</option>
+                    <option value="Aydin">Aydın</option>
+                    <option value="Balikesir">Balıkesir</option>
+                    <option value="Bandirma">Bandırma</option>
+                    <option value="Batman">Batman</option>
+                    <option value="Bursa">Bursa</option>
+                    <option value="Denizli">Denizli</option>
+                    <option value="Diyarbakir">Diyarbakır</option>
+                    <option value="Elazig">Elazığ</option>
+                    <option value="Erzurum">Erzurum</option>
+                    <option value="Eskisehir">Eskişehir</option>
+                    <option value="Gaziantep">Gaziantep</option>
+                    <option value="Isparta">Isparta</option>
+                    <option value="Istanbul">İstanbul</option>
+                    <option value="Izmir">İzmir</option>
+                    <option value="Kahramanmaras">Kahramanmaraş</option>
+                    <option value="Kayseri">Kayseri</option>
+                    <option value="Kocaeli">Kocaeli</option>
+                    <option value="Konya">Konya</option>
+                    <option value="Malatya">Malatya</option>
+                    <option value="Manisa">Manisa</option>
+                    <option value="Mersin">Mersin</option>
+                    <option value="Mugla">Muğla</option>
+                    <option value="Ordu">Ordu</option>
+                    <option value="Sakarya">Sakarya</option>
+                    <option value="Samsun">Samsun</option>
+                    <option value="Tekirdag">Tekirdağ</option>
+                    <option value="Trabzon">Trabzon</option>
+                    <option value="Urfa">Şanlıurfa</option>
+                    <option value="Van">Van</option>
+                </select>
+                <button id="refreshWeather" class="btn btn-primary">Yenile</button>
+            </div>
+            <div id="weatherInfo" class="weather-info">
+                <div class="weather-card">
+                    <div class="weather-item">
+                        <span class="label">Sıcaklık:</span>
+                        <span id="temperature" class="value">--</span> °C
+                    </div>
+                    <div class="weather-item">
+                        <span class="label">Hava Nemi:</span>
+                        <span id="humidity" class="value">--</span>%
+                    </div>
+                    <div class="weather-item">
+                        <span class="label">Yağış İhtimali:</span>
+                        <span id="rainProb" class="value">--</span>%
+                    </div>
+                    <div class="weather-item">
+                        <span class="label">Durum:</span>
+                        <span id="weatherDesc" class="value">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toprak Nem Paneli -->
+        <section class="panel moisture-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="margin: 0;">💧 Toprak Nem Durumu</h2>
+                <button id="refreshMoisture" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9em;">🔄 Yenile</button>
+            </div>
+            <div class="moisture-display">
+                <div class="moisture-value">
+                    <span id="moisturePercent" class="big-number">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="moisture-details">
+                    <div class="detail-item">
+                        <span class="label">Ham Sensör Değeri:</span>
+                        <span id="rawValue" class="value">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Son Güncelleme:</span>
+                        <span id="lastUpdate" class="value">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="moistureChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Su Maliyet Hesaplama Paneli -->
+        <section class="panel cost-panel">
+            <h2>💰 Su Maliyet Hesaplama</h2>
+            <div class="cost-controls">
+                <div class="cost-input-group">
+                    <label for="waterPrice">Su Birim Fiyatı (m³):</label>
+                    <select id="waterPrice" class="water-price-select">
+                        <option value="5">5 TL/m³ (Düşük)</option>
+                        <option value="8" selected>8 TL/m³ (Orta)</option>
+                        <option value="12">12 TL/m³ (Yüksek)</option>
+                        <option value="15">15 TL/m³ (Çok Yüksek)</option>
+                        <option value="custom">Özel Fiyat</option>
+                    </select>
+                </div>
+                <div id="customPriceInput" class="custom-price-input" style="display: none;">
+                    <label for="customPrice">Özel Fiyat (TL/m³):</label>
+                    <input type="number" id="customPrice" step="0.1" min="0" value="8" placeholder="Örn: 10.50" class="custom-price-field">
+                </div>
+                <div class="cost-input-group">
+                    <label for="irrigationVolume">Sulama Hacmi (m³):</label>
+                    <input type="number" id="irrigationVolume" step="0.1" min="0" value="1" placeholder="Sulama hacmi" class="irrigation-volume-field">
+                </div>
+                <button id="calculateCost" type="button" class="btn btn-primary">Maliyet Hesapla</button>
+            </div>
+            <div id="costResult" class="cost-result">
+                <div class="cost-card">
+                    <div class="cost-item">
+                        <span class="label">Toplam Maliyet:</span>
+                        <span id="totalCost" class="value cost-value">--</span> TL
+                    </div>
+                    <div class="cost-item">
+                        <span class="label">Birim Fiyat:</span>
+                        <span id="unitPrice" class="value">--</span> TL/m³
+                    </div>
+                    <div class="cost-item">
+                        <span class="label">Sulama Hacmi:</span>
+                        <span id="volumeUsed" class="value">--</span> m³
+                    </div>
+                    <div class="cost-item">
+                        <span class="label">Aylık Tahmini:</span>
+                        <span id="monthlyEstimate" class="value">--</span> TL
+                        <span class="hint">(Günde 1 sulama varsayımıyla)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Paneli -->
+        <section class="panel chatbot-panel">
+            <h2>💬 Yardımcı Asistan</h2>
+            <div class="chatbot-container">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message bot-message">
+                        <div class="message-content">
+                            Merhaba! Akıllı Bahçe Sulama Sistemi hakkında size nasıl yardımcı olabilirim?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="Mesajınızı yazın..." />
+                    <button id="sendMessage" class="btn btn-primary">Gönder</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Raporlama Paneli -->
+        <section class="panel reports-panel">
+            <h2>📋 Raporlama</h2>
+            <div class="report-controls">
+                <div class="report-period-selector">
+                    <button id="dailyReport" class="btn-period active">Günlük</button>
+                    <button id="weeklyReport" class="btn-period">Haftalık</button>
+                    <button id="monthlyReport" class="btn-period">Aylık</button>
+                </div>
+                <button id="downloadPDF" class="btn btn-success">📄 PDF İndir</button>
+            </div>
+            <div id="reportContent" class="report-content">
+                <div class="report-card">
+                    <div class="report-item">
+                        <span class="label">Dönem:</span>
+                        <span id="reportPeriod" class="value">--</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="label">Toplam Sulama:</span>
+                        <span id="reportIrrigations" class="value">--</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="label">Su Kullanımı:</span>
+                        <span id="reportWaterUsed" class="value">--</span> m³
+                    </div>
+                    <div class="report-item">
+                        <span class="label">Toplam Maliyet:</span>
+                        <span id="reportCost" class="value cost-highlight">--</span> TL
+                    </div>
+                    <div class="report-item">
+                        <span class="label">Ortalama Nem:</span>
+                        <span id="reportAvgMoisture" class="value">--</span>%
+                    </div>
+                    <div class="report-item">
+                        <span class="label">Ortalama Sıcaklık:</span>
+                        <span id="reportAvgTemp" class="value">--</span>°C
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Veri Tabloları -->
+        <section class="panel stats-panel">
+            <h2>📊 İstatistikler</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Toplam Kayıt</div>
+                    <div id="totalRecords" class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Son Nem</div>
+                    <div id="lastMoisture" class="stat-value">--</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Son Tahmin</div>
+                    <div id="lastPrediction" class="stat-value">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sensör Verisi Tablosu -->
+        <section class="panel table-panel">
+            <h2>📋 Sensör Verisi Geçmişi</h2>
+            <div class="table-container">
+                <table id="sensorTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cihaz ID</th>
+                            <th>Nem %</th>
+                            <th>Ham Değer</th>
+                            <th>Zaman</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sensorTableBody">
+                        <tr>
+                            <td colspan="5" class="loading">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Tahmin Geçmişi Tablosu -->
+        <section class="panel table-panel">
+            <h2>📈 Tahmin Geçmişi</h2>
+            <div class="table-container">
+                <table id="predictionTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cihaz ID</th>
+                            <th>Tahmin</th>
+                            <th>Güvenilirlik</th>
+                            <th>Nem %</th>
+                            <th>Sıcaklık</th>
+                            <th>Zaman</th>
+                        </tr>
+                    </thead>
+                    <tbody id="predictionTableBody">
+                        <tr>
+                            <td colspan="7" class="loading">Yükleniyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

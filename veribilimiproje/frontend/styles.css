@@ -1,0 +1,573 @@
+/* Genel Stil Ayarları */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Panel Stilleri */
+.panel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.panel:hover {
+    transform: translateY(-5px);
+}
+
+.panel h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+}
+
+/* Hava Durumu Paneli */
+.weather-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.city-select, .prediction-select {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1em;
+    background: white;
+    cursor: pointer;
+}
+
+.weather-info {
+    margin-top: 15px;
+}
+
+.weather-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.weather-item, .detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.label {
+    font-weight: 600;
+    color: #555;
+}
+
+.value {
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* Toprak Nem Paneli */
+.moisture-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.moisture-value {
+    font-size: 4em;
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.unit {
+    font-size: 0.5em;
+    color: #999;
+}
+
+.moisture-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.chart-container {
+    margin-top: 30px;
+    height: 300px;
+    position: relative;
+}
+
+/* Tahmin Paneli */
+.prediction-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.prediction-info {
+    margin-top: 15px;
+}
+
+/* Chatbot Paneli */
+.chatbot-container {
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #f8f9fa;
+}
+
+.chat-message {
+    display: flex;
+    max-width: 80%;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.chat-message.user-message {
+    align-self: flex-end;
+}
+
+.chat-message.bot-message {
+    align-self: flex-start;
+}
+
+.message-content {
+    padding: 12px 18px;
+    border-radius: 18px;
+    word-wrap: break-word;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.user-message .message-content {
+    background: #667eea;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.bot-message .message-content {
+    background: white;
+    color: #333;
+    border: 1px solid #e0e0e0;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-container {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+}
+
+.chat-input {
+    flex: 1;
+    padding: 12px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.chat-input:focus {
+    border-color: #667eea;
+}
+
+.chat-input::placeholder {
+    color: #999;
+}
+
+/* İstatistikler */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+/* Tablolar */
+.table-container {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.data-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.data-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table tbody tr:hover {
+    background: #f8f9fa;
+    cursor: pointer;
+}
+
+.loading {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px !important;
+}
+
+/* Butonlar */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.btn-success {
+    background: #51cf66;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #40c057;
+}
+
+/* Su Maliyet Paneli */
+.cost-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cost-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cost-input-group label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95em;
+}
+
+
+
+/* Su maliyet kutucukları - görseldeki stile uygun */
+.water-price-select,
+.custom-price-field,
+.irrigation-volume-field {
+    padding: 12px 15px;
+    border: 1px solid #667eea;
+    border-radius: 6px;
+    font-size: 1em;
+    background: white;
+    width: 100%;
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.water-price-select:hover,
+.custom-price-field:hover,
+.irrigation-volume-field:hover {
+    border-color: #5568d3;
+}
+
+.water-price-select:focus,
+.custom-price-field:focus,
+.irrigation-volume-field:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Dropdown için ok işareti */
+.water-price-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+}
+
+.custom-price-field,
+.irrigation-volume-field {
+    cursor: text;
+}
+
+.custom-price-input {
+    margin-top: -10px;
+    margin-bottom: 5px;
+}
+
+.custom-price-input label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95em;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.cost-result {
+    margin-top: 20px;
+}
+
+.cost-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+}
+
+.cost-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cost-item .label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.cost-item .value {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.cost-value {
+    font-size: 2em !important;
+    color: #ffd700;
+}
+
+.cost-item .hint {
+    font-size: 0.75em;
+    opacity: 0.8;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* Responsive Tasarım */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+
+    .moisture-value {
+        font-size: 3em;
+    }
+
+    .weather-controls,
+    .prediction-controls {
+        flex-direction: column;
+    }
+
+    .data-table {
+        font-size: 0.9em;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px;
+    }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Raporlama Paneli */
+.report-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.report-period-selector {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-period {
+    padding: 10px 20px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    background: white;
+    color: #667eea;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-period:hover {
+    background: #f0f0ff;
+}
+
+.btn-period.active {
+    background: #667eea;
+    color: white;
+}
+
+.report-content {
+    margin-top: 20px;
+}
+
+.report-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.report-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.report-item .label {
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 600;
+}
+
+.report-item .value {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+}
+
+.cost-highlight {
+    color: #667eea;
+    font-size: 1.5em !important;
+}
+
+
